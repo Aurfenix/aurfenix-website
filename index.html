@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurfenix Engineering</title>
+<meta name="claude:search" content="Company website for Aurfenix, an engineering studio that builds embedded and IoT devices, robots, PCBs and AI software. A light page drawn like an engineering blueprint, with a circuit board wired to a phone dashboard in the hero, capability drawings, a process route and a contact form. Also: portfolio, studio site, landing page.">
+<meta name="description" content="Aurfenix builds embedded and IoT devices, robots, PCBs and AI software, from the first schematic to the app. Erode, Tamil Nadu.">
+<meta property="og:title" content="Aurfenix — circuits and code, engineered in Erode">
+<meta property="og:description" content="Embedded &amp; IoT, robotics, PCB prototypes and AI software, engineered in Erode.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aurfenix.com/">
+<meta name="theme-color" content="#0E1428">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://aurfenix.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident engineering studio's front door, precise and warm
+   IDEA   an engineering drawing sheet: grid paper, dimension lines, a title block, parts called out by name
+   PICTURE a circuit board whose traces run into a phone showing live device readings; signals travel the traces
+   COLOUR white paper, navy ink #0E1428 (from the logo), trace blue #2B55D6, brand orange #E8761F for signals and actions
+   TYPE   Space Grotesk for headings, Inter for text, IBM Plex Mono only inside drawings and callouts
+   LAYOUT laptop: title band over a full-width drawing; phone: title, drawing, actions; sections alternate text and drawing */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1226);--paper:light-dark(#f4f6fb,#0f1a33);--ink:light-dark(#0e1428,#eef1f8);--soft:light-dark(#4a5268,#a9b2c7);--line:light-dark(#dfe4ef,#22304f);--grid:light-dark(#eef1f7,#121f3b);--blue:light-dark(#2b55d6,#7d9bff);--orange:light-dark(#d9660f,#ff9a3c);--card:light-dark(#ffffff,#0e1830);--navy:#0e1428}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,Arial,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,68px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:700}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.grid-paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.lede{font-size:18px;color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.hot{background:var(--orange);border-color:var(--orange);color:#fff}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;letter-spacing:.02em}
+.brand svg{width:34px;height:34px}
+.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--soft);font-weight:500;padding:10px 12px;border-radius:8px}
+.nav nav a:hover{color:var(--ink);background:var(--paper)}
+.nav .btn{min-height:42px;padding:0 16px}
+/* hero */
+.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero-top .lede{margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.facts div{padding:16px 18px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font-family:"Space Grotesk",sans-serif;font-size:26px;line-height:1.1}
+.facts span{font-size:13.5px;color:var(--soft)}
+.sheet{margin-top:36px;border:1.5px solid var(--ink);border-radius:16px 16px 0 0;border-bottom:0;background:var(--bg);position:relative;overflow:hidden}
+.sheet svg{display:block;width:100%;height:auto}
+.sheet text{font-family:"IBM Plex Mono",monospace;fill:var(--soft);font-size:13px}
+.sheet .lbl{fill:var(--ink);font-weight:500}
+.sheet .ui{font-family:Inter,system-ui,sans-serif}
+/* disciplines */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:40px}
+.disc{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--card);display:flex;flex-direction:column;gap:14px}
+.disc .tagline{font-size:15px;color:var(--soft)}
+.disc ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:12px}
+.disc li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.disc li svg{width:28px;height:28px;color:var(--blue)}
+.disc li b{display:block}
+.disc li span{color:var(--soft);font-size:15px}
+.disc-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.disc-head svg{width:120px;height:64px;flex:none}
+/* product */
+.product{background:var(--navy);color:#eef1f8}
+.product .lede{color:#b8c1d6}
+.prod{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.feat div{border:1px solid #26324f;border-radius:14px;padding:16px;background:#121a33}
+.feat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:4px;color:#fff}
+.feat span{font-size:14.5px;color:#b8c1d6}
+.product .btn{border-color:#eef1f8;color:#eef1f8}
+.product .btn.hot{border-color:#ff8a2a;background:#e8761f;color:#fff}
+.phone{justify-self:center;width:min(320px,100%);aspect-ratio:9/18.5;border-radius:42px;background:#05080f;padding:12px;box-shadow:0 0 0 2px #2b3653,0 30px 60px rgba(0,0,0,.45)}
+.scr{height:100%;border-radius:32px;background:#f6f7fb;color:#0e1428;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.scr .bar{display:flex;justify-content:space-between;padding:10px 18px 6px;font-weight:600;font-size:12px}
+.scr .ttl{padding:6px 16px 10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.scr .pill{font-size:11px;font-weight:600;background:#fde7d3;color:#a2480a;border-radius:99px;padding:3px 8px;font-family:Inter,sans-serif}
+.heard{margin:0 12px 10px;background:#0e1428;color:#fff;border-radius:14px;padding:10px 12px;font-size:12.5px}
+.heard i{display:block;color:#ffb072;font-style:normal;font-size:11px;margin-bottom:2px}
+.lines{margin:0 12px;background:#fff;border-radius:14px;padding:4px 12px;box-shadow:0 1px 0 #e3e7f0}
+.ln{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #eef1f6}
+.ln:last-child{border-bottom:0}
+.ln small{display:block;color:#6a7287;font-size:11px}
+.tot{margin:auto 12px 12px;background:#0e1428;color:#fff;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.tot b{font-family:"Space Grotesk",sans-serif;font-size:20px}
+/* hardware */
+.hw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.hwc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.hwc .fig{aspect-ratio:16/10;border-bottom:1px solid var(--line);background:var(--paper)}
+.hwc .fig svg{width:100%;height:100%;display:block}
+.hwc .fig text{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--soft)}
+.hwc .body{padding:22px;display:flex;flex-direction:column;gap:10px}
+.hwc p{color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--soft)}
+.note{margin-top:22px;color:var(--soft);font-size:15px}
+/* process */
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:48px}
+.route::before{content:"";position:absolute;left:6%;right:6%;top:23px;height:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 10px,transparent 10px 16px)}
+.stop{position:relative;display:flex;flex-direction:column;gap:8px}
+.dot{width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);display:grid;place-items:center;color:var(--blue)}
+.dot svg{width:22px;height:22px}
+.stop:last-child .dot{background:var(--orange);border-color:var(--orange);color:#fff}
+.stop p{color:var(--soft);font-size:15px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.about .lede+.lede{margin-top:14px}
+.block{border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--card)}
+.block table{width:100%;border-collapse:collapse;font-size:15px}
+.block td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+.block tr:first-child td{border-top:0}
+.block td:first-child{width:38%;color:var(--soft);font-family:"IBM Plex Mono",monospace;font-size:13px;padding-top:14px}
+.block .head{background:var(--ink);color:var(--bg);font-family:"Space Grotesk",sans-serif;font-weight:600;padding:12px 16px;display:flex;justify-content:space-between}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+.ways{display:grid;gap:12px;margin-top:26px}
+.way{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--card)}
+.way svg{width:22px;height:22px;color:var(--orange);flex:none}
+.way small{display:block;color:var(--soft)}
+form{display:grid;gap:14px;border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--card)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,textarea,select{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;font-weight:500}
+.seg input{width:auto;accent-color:var(--orange)}
+.seg label:has(input:checked){border-color:var(--orange);background:color-mix(in srgb,var(--orange) 10%,var(--bg))}
+#formMsg{font-size:15px;color:var(--soft)}
+footer{background:var(--navy);color:#b8c1d6}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot h3{color:#fff;font-size:16px;margin-bottom:10px}
+.foot a{display:block;text-decoration:none;padding:4px 0;color:#b8c1d6}
+.foot a:hover{color:#fff}
+.foot .brand{color:#fff}
+.legal{border-top:1px solid #26324f;margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
+.pulse{fill:var(--orange)}
+@media (max-width:980px){.hero-top,.prod,.about,.contact{grid-template-columns:minmax(0,1fr)}.hw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr)}.route::before{left:23px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--blue) 0 10px,transparent 10px 16px)}.stop{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px}.stop p{grid-column:2}}
+@media (max-width:760px){.nav nav a:not(.keep){display:none}.two,.hw,.feat,.row2{grid-template-columns:minmax(0,1fr)}.facts b{font-size:21px}.phone{width:min(290px,100%)}}
+@media (max-width:600px){.sheet text:not(.ui){display:none}.sheet{margin-top:28px;border-radius:12px 12px 0 0}}
+@media (max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-left:0;border-top:1px solid var(--line)}.facts div:first-child{border-top:0}.foot{grid-template-columns:minmax(0,1fr)}.nav .btn{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{display:none}.btn{transition:none}}
+
+/* ---------- motion: boot screen, drifting grid, cursor light, drawing draw-in, reveals, live readings ---------- */
+#boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .5s ease,visibility .5s}
+#boot.done{opacity:0;visibility:hidden}
+#boot .bx{display:grid;justify-items:center;gap:18px}
+#boot svg{width:72px;height:72px;animation:bootPop .7s cubic-bezier(.2,.9,.3,1.3) both}
+#boot .scan{width:180px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+#boot .scan i{display:block;height:100%;width:40%;background:var(--orange);animation:scan .9s ease-in-out infinite}
+@keyframes bootPop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--orange));z-index:30}
+.grid-paper{animation:drift 14s linear infinite}
+@keyframes drift{to{background-position:48px 48px,48px 48px}}
+.hero{position:relative;isolation:isolate;overflow:clip}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),color-mix(in srgb,var(--orange) 14%,transparent),transparent 70%);transition:background .2s}
+.hero::after{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 16%,transparent),transparent 65%);animation:float 12s ease-in-out infinite alternate;pointer-events:none}
+@keyframes float{to{transform:translate(-80px,90px) scale(1.15)}}
+.intro>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.intro>*:nth-child(2){animation-delay:.12s}.intro>*:nth-child(3){animation-delay:.24s}
+.facts{animation:rise .8s .36s cubic-bezier(.2,.7,.2,1) both}
+.sheet{animation:rise 1s .45s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s .9s cubic-bezier(.6,0,.2,1) forwards}
+.draw.d2{animation-delay:1.15s}.draw.d3{animation-delay:1.4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pulse{opacity:0;animation:fadeIn .4s 2.4s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.chip-glow{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.flip{display:inline-block;animation:flip .5s ease both}
+@keyframes flip{from{opacity:0;transform:translateY(-6px)}}
+text.flip{animation:fadeText .6s ease both}
+@keyframes fadeText{from{opacity:.15}}
+.disc,.hwc,.feat div,.way,.facts div{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.disc:hover,.hwc:hover,.way:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px color-mix(in srgb,var(--blue) 45%,transparent);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.feat div:hover{transform:translateY(-4px);border-color:#ff8a2a}
+.hwc .fig svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hwc:hover .fig svg{transform:scale(1.06)}
+.product{position:relative;overflow:hidden;isolation:isolate}
+.product::before,.product::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(10px);pointer-events:none}
+.product::before{width:560px;height:560px;left:-180px;bottom:-260px;background:radial-gradient(circle,rgba(232,118,31,.28),transparent 65%);animation:float 16s ease-in-out infinite alternate}
+.product::after{width:620px;height:620px;right:-200px;top:-260px;background:radial-gradient(circle,rgba(43,85,214,.35),transparent 65%);animation:float 19s ease-in-out infinite alternate-reverse}
+.route::before{animation:march 1.2s linear infinite;background-size:16px 2px}
+@keyframes march{to{background-position:16px 0}}
+.stop .dot{transition:transform .3s,background .3s}
+.stop:hover .dot{transform:scale(1.12) rotate(-6deg)}
+.btn.hot{position:relative;overflow:hidden}
+.btn.hot::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.8s 2.5s ease-in-out infinite}
+@keyframes shine{30%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){#boot{display:none}.grid-paper,.hero::after,.intro>*,.facts,.sheet,.pulse,.chip-glow,.product::before,.product::after,.route::before,.btn.hot::after,.flip,text.flip{animation:none!important;opacity:1}.draw{stroke-dasharray:none;stroke-dashoffset:0;animation:none}.rv{opacity:1;transform:none;transition:none}#prog{display:none}}
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true"><div class="bx"><svg><use href="#mark"/></svg><div class="scan"><i></i></div></div></div>
+<div id="prog" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 512 512"><defs><linearGradient id="mg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D9480F"/><stop offset="1" stop-color="#FFB547"/></linearGradient></defs><rect x="16" y="16" width="480" height="480" rx="108" fill="#0E1428"/><g transform="translate(0,-6)"><path d="M256 100 L100 236 A39 32 0 0 0 178 236 A39 32 0 0 0 256 236 A39 32 0 0 0 334 236 A39 32 0 0 0 412 236 Z" fill="#F6F3EC"/><path d="M256 100 L178 236 A39 32 0 0 0 256 236 Z" fill="#F28C28"/><path d="M256 100 L334 236 A39 32 0 0 0 412 236 Z" fill="#F28C28"/><path d="M256 292 C263 342 280 359 330 366 C280 373 263 390 256 440 C249 390 232 373 182 366 C232 359 249 342 256 292 Z" fill="url(#mg)"/><path d="M340 290 C342 306 348 312 364 314 C348 316 342 322 340 338 C338 322 332 316 316 314 C332 312 338 306 340 290 Z" fill="#FFC15C"/></g></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="8" width="16" height="10" rx="3"/><circle cx="9" cy="13" r="1.5"/><circle cx="15" cy="13" r="1.5"/><path d="M12 8V4M7 18v2M17 18v2"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4v4H7zM15 8v8M11 16h4M7 16h1"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3c.8 4.2 2.8 6.2 7 7-4.2.8-6.2 2.8-7 7-.8-4.2-2.8-6.2-7-7 4.2-.8 6.2-2.8 7-7z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18h3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19 11a3.5 3.5 0 0 1-.5 7z"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3c3 2 5 5.5 5 10l-2.5 3h-5L7 13c0-4.5 2-8 5-10z"/><circle cx="12" cy="10" r="1.8"/><path d="M9.5 19l2.5 2 2.5-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+</svg>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="Aurfenix home"><svg aria-hidden="true"><use href="#mark"/></svg>AURFENIX</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#software">Software</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn solid" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero grid-paper" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="intro">
+        <h1 id="h-hero">Circuits and code, engineered in Erode.</h1>
+        <p class="lede">Aurfenix designs embedded devices, robots and circuit boards, and builds the AI software that brings them to life. One team from the first schematic to the app in your customer’s hand.</p>
+        <div class="cta">
+          <a class="btn hot" href="#contact">Start a project</a>
+          <a class="btn" href="#work">See what we build</a>
+        </div>
+      </div>
+      <div class="facts" aria-label="Company at a glance">
+        <div><b>Hardware</b><span>Embedded, IoT, robotics, PCBs</span></div>
+        <div><b>Software</b><span>AI apps for phone, web and cloud</span></div>
+        <div><b>DPIIT</b><span>Recognised startup, Erode, Tamil Nadu</span></div>
+      </div>
+    </div>
+
+    <div class="sheet" role="img" aria-label="Engineering drawing: a microcontroller board whose signal traces run into a phone app showing live readings from the device">
+      <svg id="dwg" viewBox="0 0 1240 470" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <pattern id="minor" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker>
+        </defs>
+        <rect width="1240" height="470" fill="url(#minor)"/>
+        <!-- board -->
+        <g transform="translate(70,70)">
+          <rect x="0" y="0" width="430" height="300" rx="18" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="10" y="10" width="410" height="280" rx="12" fill="none" stroke="var(--line)" stroke-dasharray="4 6"/>
+          <g fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"><circle cx="24" cy="24" r="8"/><circle cx="406" cy="24" r="8"/><circle cx="24" cy="276" r="8"/><circle cx="406" cy="276" r="8"/></g>
+          <!-- MCU -->
+          <g transform="translate(150,90)">
+            <rect width="120" height="120" rx="8" fill="#0e1428" stroke="var(--ink)" stroke-width="1.5"/>
+            <circle class="chip-glow" cx="16" cy="16" r="5" fill="#ff9a3c"/>
+            <g id="pinsTop" stroke="var(--ink)" stroke-width="3"><path d="M18 0v-12M36 0v-12M54 0v-12M72 0v-12M90 0v-12M104 0v-12"/></g>
+            <use href="#pinsTop" transform="translate(0,132)"/>
+            <use href="#pinsTop" transform="rotate(90 60 60)"/>
+            <use href="#pinsTop" transform="rotate(-90 60 60)"/>
+            <text x="60" y="66" text-anchor="middle" style="fill:#e8ecf6;font-size:13px">MCU</text>
+          </g>
+          <!-- parts -->
+          <g fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6">
+            <rect x="40" y="70" width="56" height="34" rx="4"/><rect x="40" y="200" width="56" height="34" rx="4"/>
+            <rect x="320" y="60" width="70" height="44" rx="5"/><rect x="330" y="196" width="22" height="12" rx="2"/><rect x="360" y="196" width="22" height="12" rx="2"/><rect x="330" y="220" width="22" height="12" rx="2"/><rect x="360" y="220" width="22" height="12" rx="2"/>
+            <rect x="160" y="250" width="100" height="22" rx="4"/>
+          </g>
+          <g class="btr" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M96 87H130V120H150"/><path d="M96 217H130V180H150"/><path d="M270 120H300V82H320"/><path d="M270 180H300V202H330"/><path d="M210 222V250"/>
+          </g>
+          <text x="40" y="62">SENSOR</text><text x="40" y="250">MOTOR DRV</text><text x="320" y="52">RADIO</text><text x="320" y="252">PASSIVES</text>
+        </g>
+        <!-- traces from board to phone -->
+        <g fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linejoin="round">
+          <path class="draw" pathLength="1" id="t1" d="M500 160H600Q620 160 620 180V196Q620 216 640 216H860"/>
+          <path class="draw d2" pathLength="1" id="t2" d="M500 220H580Q600 220 600 240V276Q600 296 620 296H860"/>
+          <path class="draw d3" pathLength="1" id="t3" d="M500 280H560Q580 280 580 300V356Q580 376 600 376H860"/>
+        </g>
+        <g fill="var(--bg)" stroke="var(--blue)" stroke-width="2"><circle cx="500" cy="160" r="5"/><circle cx="500" cy="220" r="5"/><circle cx="500" cy="280" r="5"/></g>
+        <circle class="pulse" r="5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#t1"/></animateMotion></circle>
+        <circle class="pulse" r="5"><animateMotion dur="2.6s" begin="-.9s" repeatCount="indefinite"><mpath href="#t2"/></animateMotion></circle>
+        <circle class="pulse" r="5"><animateMotion dur="2.6s" begin="-1.7s" repeatCount="indefinite"><mpath href="#t3"/></animateMotion></circle>
+        <text x="640" y="206">firmware → cloud → app</text>
+        <!-- phone -->
+        <g transform="translate(860,40)">
+          <rect width="190" height="370" rx="30" fill="var(--ink)"/>
+          <rect x="9" y="9" width="172" height="352" rx="23" fill="#f6f7fb"/>
+          <rect x="70" y="16" width="50" height="8" rx="4" fill="var(--ink)"/>
+          <text class="ui" x="22" y="56" style="fill:#0e1428;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px">Device 07</text>
+          <rect x="120" y="43" width="50" height="18" rx="9" fill="#dff3e6"/><text class="ui" x="145" y="56" text-anchor="middle" style="fill:#1f7a3d;font-size:10px;font-weight:600">Online</text>
+          <rect x="20" y="72" width="150" height="70" rx="10" fill="#0e1428"/>
+          <text class="ui" x="30" y="92" style="fill:#ffb072;font-size:10px">Temperature</text>
+          <text class="ui" id="lvT" x="30" y="122" style="fill:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px">31.4 °C</text>
+          <path id="lvS" d="M112 128 L124 118 L134 122 L146 104 L160 110" fill="none" stroke="#ff9a3c" stroke-width="2"/>
+          <g style="font-size:11px">
+            <rect x="20" y="152" width="150" height="132" rx="10" fill="#fff" stroke="#e3e7f0"/>
+            <text class="ui" x="30" y="176" style="fill:#0e1428">Battery</text><text class="ui" id="lvB" x="160" y="176" text-anchor="end" style="fill:#0e1428">86%</text>
+            <path d="M30 188H160" stroke="#eef1f6"/>
+            <text class="ui" x="30" y="208" style="fill:#0e1428">Motor</text><text class="ui" id="lvM" x="160" y="208" text-anchor="end" style="fill:#0e1428">1,240 rpm</text>
+            <path d="M30 220H160" stroke="#eef1f6"/>
+            <text class="ui" x="30" y="240" style="fill:#0e1428">Signal</text><text class="ui" x="160" y="240" text-anchor="end" style="fill:#0e1428">−61 dBm</text>
+            <text class="ui" id="lvU" x="30" y="268" style="fill:#6a7287;font-size:10px">updated 2 s ago</text>
+          </g>
+          <rect x="20" y="300" width="150" height="44" rx="10" fill="#d9660f"/>
+          <text class="ui" x="95" y="327" text-anchor="middle" style="fill:#fff;font-weight:600;font-size:13px">Run self-test</text>
+        </g>
+        <!-- dimensions -->
+        <g stroke="var(--soft)" stroke-width="1.2" fill="none">
+          <path d="M70 398H500" marker-start="url(#arr)" marker-end="url(#arr)"/><path d="M70 380V412M500 380V412"/>
+          <path d="M1085 40V410" marker-start="url(#arr)" marker-end="url(#arr)"/><path d="M1060 40H1098M1060 410H1098"/>
+        </g>
+        <text x="285" y="428" text-anchor="middle">86.0 mm · 4-layer board</text>
+        <text x="1104" y="230">152 mm</text>
+        <text class="lbl" x="70" y="56">HARDWARE</text>
+        <text class="lbl" x="860" y="28">SOFTWARE</text>
+        <!-- title block -->
+        <g transform="translate(1110,380)">
+          <rect width="118" height="78" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"/>
+          <path d="M0 26H118M0 52H118" stroke="var(--line)"/>
+          <text x="8" y="18" class="lbl">AURFENIX</text><text x="8" y="44">DWG 001</text><text x="8" y="70">SHEET 1/1</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" aria-labelledby="h-work">
+  <div class="wrap">
+    <h2 id="h-work">Two disciplines, one bench.</h2>
+    <p class="lede" style="margin-top:14px">Most products need both: a board that senses and moves, and software that makes the data useful. We design them together, so they fit the first time.</p>
+    <div class="two">
+      <article class="disc">
+        <div class="disc-head"><h3>Hardware</h3>
+          <svg viewBox="0 0 120 64" aria-hidden="true"><rect x="2" y="8" width="116" height="48" rx="8" fill="none" stroke="var(--ink)" stroke-width="1.6"/><rect x="46" y="20" width="28" height="24" rx="3" fill="var(--ink)"/><path d="M14 32H46M74 26H106M74 38H96V48" fill="none" stroke="var(--blue)" stroke-width="2"/><circle cx="14" cy="32" r="3" fill="var(--orange)"/></svg>
+        </div>
+        <p class="tagline">From an idea on paper to a working, tested prototype.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-chip"/></svg><div><b>Embedded &amp; IoT</b><span>Firmware for STM32, Arduino and ESP-class boards; sensors, motors and wireless links to the cloud.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-bot"/></svg><div><b>Robotics</b><span>Rovers and robots with motor control, sensing, recording and camera-based AI.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-board"/></svg><div><b>PCB &amp; prototypes</b><span>Schematics, board layout, assembly, bring-up and test for small production runs.</span></div></li>
+        </ul>
+      </article>
+      <article class="disc">
+        <div class="disc-head"><h3>Software</h3>
+          <svg viewBox="0 0 120 64" aria-hidden="true"><rect x="2" y="8" width="116" height="48" rx="8" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M14 22h40M14 32h60M14 42h30" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round"/><path d="M92 18c1.2 6.5 4.3 9.6 10.8 10.8-6.5 1.2-9.6 4.3-10.8 10.8-1.2-6.5-4.3-9.6-10.8-10.8 6.5-1.2 9.6-4.3 10.8-10.8z" fill="var(--orange)"/></svg>
+        </div>
+        <p class="tagline">Apps people actually use, in their own language.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-ai"/></svg><div><b>AI products</b><span>Vision, voice and assistants built on the customer’s own data, with the AI kept behind a secure gateway.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-phone"/></svg><div><b>Mobile, web &amp; desktop</b><span>Android, Windows and web apps that keep working offline and sync when the internet is back.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-cloud"/></svg><div><b>Cloud &amp; dashboards</b><span>Sign-in, plans, encrypted sync and admin tools for devices and apps in the field.</span></div></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band product" id="software" aria-labelledby="h-prod">
+  <div class="wrap prod">
+    <div>
+      <h2 id="h-prod">Software that makes your hardware useful.</h2>
+      <p class="lede" style="margin-top:16px">A device is only as good as what people can do with it. We build the apps, cloud and AI around it, so readings turn into decisions and a field team can run everything from one phone.</p>
+      <div class="feat">
+        <div><b>Live telemetry</b><span>Readings from every device, on phone and web, as they happen.</span></div>
+        <div><b>Alerts &amp; control</b><span>Thresholds, notifications and remote commands back to the device.</span></div>
+        <div><b>AI vision &amp; voice</b><span>Camera and speech AI that understand your items and your words.</span></div>
+        <div><b>Works offline</b><span>Apps keep working without internet and sync when it returns.</span></div>
+        <div><b>Secure cloud</b><span>Sign-in, roles, encrypted sync and keys kept off the device.</span></div>
+        <div><b>English and Tamil</b><span>Screens and voice in the language your team speaks.</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn hot" href="#contact" data-topic="Software project">Discuss a software project</a>
+        <a class="btn" href="#process">How we work</a>
+      </div>
+    </div>
+    <figure style="margin:0;justify-self:center;width:min(320px,100%)">
+    <div class="phone" role="img" aria-label="Example app screen: a fleet of connected devices with live readings and one alert">
+      <div class="scr">
+        <div class="bar"><span>9:41</span><span>Fleet</span></div>
+        <div class="ttl">Devices <span class="pill">12 online</span></div>
+        <div class="heard"><i>Alert · Device 04</i>Temperature above 45 °C for 5 minutes</div>
+        <div class="lines">
+          <div class="ln"><div>Device 07<small>Rover · bay 2</small></div><b class="lv" data-base="31.4">31.4 °C</b></div>
+          <div class="ln"><div>Device 04<small>Pump controller</small></div><b class="lv" data-base="46.2">46.2 °C</b></div>
+          <div class="ln"><div>Device 11<small>Weather node</small></div><b class="lv" data-base="28.9">28.9 °C</b></div>
+          <div class="ln"><div>Device 02<small>Data logger</small></div><b class="lv" data-base="30.1">30.1 °C</b></div>
+        </div>
+        <div class="tot"><span>Last sync</span><b id="lvSync">2 s ago</b></div>
+      </div>
+    </div>
+    <figcaption style="text-align:center;color:#8f99b3;font-size:13px;margin-top:14px">Example screen</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band grid-paper" id="hardware" aria-labelledby="h-hw">
+  <div class="wrap">
+    <h2 id="h-hw">What we build in hardware.</h2>
+    <p class="lede" style="margin-top:14px">Bring a problem from your factory, farm, shop or classroom. We take it through design, prototype and test, and hand over the files, the firmware and the know-how.</p>
+    <div class="hw">
+      <article class="hwc">
+        <div class="fig"><svg viewBox="0 0 320 200" aria-hidden="true">
+          <rect x="60" y="40" width="200" height="120" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/>
+          <rect x="140" y="75" width="44" height="44" rx="4" fill="var(--ink)"/>
+          <g stroke="var(--ink)" stroke-width="2"><path d="M146 75v-7M154 75v-7M162 75v-7M170 75v-7M178 75v-7M146 119v7M154 119v7M162 119v7M170 119v7M178 119v7"/></g>
+          <path d="M80 70h40v27h20M184 97h30V70h26M184 110h50v30" fill="none" stroke="var(--blue)" stroke-width="2"/>
+          <circle cx="80" cy="70" r="5" fill="var(--orange)"/><path d="M240 62q14 8 0 16M250 54q24 16 0 32" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round"/>
+          <text x="66" y="34">sensor in</text><text x="222" y="34">wireless out</text><text x="128" y="182">MCU + firmware</text>
+        </svg></div>
+        <div class="body"><h3>Embedded &amp; IoT</h3><p>Data loggers, controllers and connected devices: firmware, sensor drivers, low-power design and a link to an app or dashboard.</p>
+          <div class="chips"><span>STM32</span><span>Arduino</span><span>ESP32</span><span>Sensors</span><span>Wi-Fi / BLE</span></div></div>
+      </article>
+      <article class="hwc">
+        <div class="fig"><svg viewBox="0 0 320 200" aria-hidden="true">
+          <rect x="100" y="50" width="120" height="100" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/>
+          <g fill="var(--ink)"><rect x="74" y="44" width="22" height="40" rx="5"/><rect x="74" y="116" width="22" height="40" rx="5"/><rect x="224" y="44" width="22" height="40" rx="5"/><rect x="224" y="116" width="22" height="40" rx="5"/></g>
+          <circle cx="160" cy="100" r="18" fill="none" stroke="var(--blue)" stroke-width="2"/><circle cx="160" cy="100" r="6" fill="var(--orange)"/>
+          <path d="M160 50V26M150 30l10-10 10 10" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M178 88l40-30M178 112l40 30" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="172" y="24">heading</text><text x="20" y="182">drive + sensing + camera AI</text>
+        </svg></div>
+        <div class="body"><h3>Robotics</h3><p>Rovers and robots: motor drivers, encoders, obstacle sensing, telemetry recording and camera vision for inspection or delivery.</p>
+          <div class="chips"><span>Motor control</span><span>Telemetry</span><span>Computer vision</span><span>Remote control</span></div></div>
+      </article>
+      <article class="hwc">
+        <div class="fig"><svg viewBox="0 0 320 200" aria-hidden="true">
+          <g fill="var(--card)" stroke="var(--ink)" stroke-width="1.5">
+            <path d="M70 140l90-40 90 40-90 40z" fill="var(--paper)"/>
+            <path d="M70 115l90-40 90 40-90 40z"/>
+            <path d="M70 90l90-40 90 40-90 40z"/>
+          </g>
+          <path d="M110 90l50-22M160 68l40 18M130 100l60 26" fill="none" stroke="var(--blue)" stroke-width="2"/>
+          <circle cx="160" cy="68" r="4" fill="var(--orange)"/>
+          <g stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 3"><path d="M250 90h30M250 115h30M250 140h30"/></g>
+          <text x="284" y="94" text-anchor="end" style="font-size:10px">L1</text><text x="284" y="119" text-anchor="end" style="font-size:10px">L2</text><text x="284" y="144" text-anchor="end" style="font-size:10px">L3</text>
+          <text x="24" y="190">schematic → layout → assembly</text>
+        </svg></div>
+        <div class="body"><h3>PCB &amp; prototypes</h3><p>Schematic capture, multi-layer layout, component sourcing, assembly, bring-up and test, then a short production run.</p>
+          <div class="chips"><span>Schematics</span><span>Layout</span><span>Bring-up</span><span>Testing</span></div></div>
+      </article>
+    </div>
+    <p class="note">Want to see our hardware projects? Ask us for demos and project files when you get in touch.</p>
+  </div>
+</section>
+
+<section class="band" id="process" aria-labelledby="h-proc">
+  <div class="wrap">
+    <h2 id="h-proc">How a project travels.</h2>
+    <p class="lede" style="margin-top:14px">Short loops, working builds early, and nothing shipped without tests.</p>
+    <div class="route">
+      <div class="stop"><div class="dot"><svg aria-hidden="true"><use href="#i-ear"/></svg></div><h3>Understand</h3><p>We visit the shop, plant or lab and write down what must work, by when and for how much.</p></div>
+      <div class="stop"><div class="dot"><svg aria-hidden="true"><use href="#i-pen"/></svg></div><h3>Design</h3><p>Schematics, screens and architecture you can review before anything is built.</p></div>
+      <div class="stop"><div class="dot"><svg aria-hidden="true"><use href="#i-wrench"/></svg></div><h3>Prototype</h3><p>A working board or app in your hands early, improved in weekly rounds.</p></div>
+      <div class="stop"><div class="dot"><svg aria-hidden="true"><use href="#i-check"/></svg></div><h3>Test</h3><p>Automated tests for software, bench and field tests for hardware.</p></div>
+      <div class="stop"><div class="dot"><svg aria-hidden="true"><use href="#i-rocket"/></svg></div><h3>Ship &amp; support</h3><p>Installation, training in Tamil or English, updates and support after launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band grid-paper" id="about" aria-labelledby="h-about">
+  <div class="wrap about">
+    <div>
+      <h2 id="h-about">An engineering company from Erode.</h2>
+      <p class="lede" style="margin-top:16px">Aurfenix Private Limited was founded to build technology for the businesses around us: shops, workshops and makers who need tools that work in their language and on their budget.</p>
+      <p class="lede">We build our own products and take on hardware and software projects for clients, from a single prototype to a small production run.</p>
+    </div>
+    <div class="block">
+      <div class="head"><span>Company</span><span>Aurfenix Pvt Ltd</span></div>
+      <table>
+        <tr><td>Founders</td><td>Devanand S.K · Kamalesh S</td></tr>
+        <tr><td>Based in</td><td>Erode, Tamil Nadu, India</td></tr>
+        <tr><td>Recognition</td><td>DPIIT-recognised startup</td></tr>
+        <tr><td>Hardware</td><td>Embedded &amp; IoT, robotics, PCB &amp; prototypes</td></tr>
+        <tr><td>Software</td><td>AI products, mobile, web, desktop and cloud</td></tr>
+                <tr><td>Languages</td><td>English and Tamil</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact" aria-labelledby="h-contact">
+  <div class="wrap contact">
+    <div>
+      <h2 id="h-contact">Tell us what you want to build.</h2>
+      <p class="lede" style="margin-top:16px">A device, a robot, a board or an app: send a few lines and we will reply with questions, a rough plan and a time estimate.</p>
+      <div class="ways">
+        <a class="way" href="mailto:contact@aurfenix.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><div><b>contact@aurfenix.com</b><small>Projects, demos and support</small></div></a>
+        <div class="way"><svg aria-hidden="true"><use href="#i-pin"/></svg><div><b>Erode, Tamil Nadu</b><small>Visits across Tamil Nadu by appointment</small></div></div>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="row2">
+        <label for="fname">Your name<input id="fname" name="name" autocomplete="name" required></label>
+        <label for="forg">Company or shop<input id="forg" name="org" autocomplete="organization"></label>
+      </div>
+      <label for="fmail">Email or phone<input id="fmail" name="reach" required></label>
+      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:500;font-size:15px;margin-bottom:6px">What is it about?</legend>
+        <div class="seg">
+          <label><input type="radio" name="topic" value="Hardware project" checked>Hardware</label>
+          <label><input type="radio" name="topic" value="Software project">Software</label>
+          <label><input type="radio" name="topic" value="Hardware + software product">Both</label>
+          <label><input type="radio" name="topic" value="Something else">Other</label>
+        </div>
+      </fieldset>
+      <label for="fmsg">Your idea<textarea id="fmsg" name="msg" required placeholder="What should it do, for whom, and by when?"></textarea></label>
+      <button class="btn hot" type="submit" style="justify-self:start">Write the email</button>
+      <p id="formMsg" role="status">This opens your email app with the message filled in, addressed to contact@aurfenix.com.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#top"><svg aria-hidden="true" style="width:34px;height:34px"><use href="#mark"/></svg>AURFENIX</a><p style="margin-top:12px;max-width:34ch">Hardware and AI software, engineered in Erode, Tamil Nadu.</p></div>
+      <div><h3>Company</h3><a href="#about">About</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+      <div><h3>Work</h3><a href="#hardware">Hardware</a><a href="#work">Software</a><a href="#process">Process</a></div>
+      <div><h3>Get in touch</h3><a href="mailto:contact@aurfenix.com">contact@aurfenix.com</a><a href="#contact">Start a project</a></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> Aurfenix Private Limited. All rights reserved.</span><span>Erode, Tamil Nadu, India</span></div>
+  </div>
+</footer>
+
+<script>
+{
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const boot = document.getElementById('boot');
+  const hideBoot = () => boot && boot.classList.add('done');
+  window.addEventListener('load', () => setTimeout(hideBoot, 350));
+  setTimeout(hideBoot, 1600);
+  const prog = document.getElementById('prog');
+  const dwgEl = document.getElementById('dwg');
+  const hero = document.querySelector('.hero');
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+      if (!still && dwgEl && scrollY < 1200) dwgEl.style.transform = `translateY(${scrollY * 0.05}px)`;
+      ticking = false;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (!still && hero) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      hero.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  }
+  if (!still && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) .lede, .disc, .hwc, .feat div, .phone, .stop, .block, .way, form, .note, .foot > div');
+    const io = new IntersectionObserver((list) => {
+      for (const en of list) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    const groups = new Map();
+    targets.forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;      // already on screen: show as is
+      const key = el.parentElement;
+      const n = groups.get(key) || 0; groups.set(key, n + 1);
+      el.style.transitionDelay = `${Math.min(n, 5) * 90}ms`;
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  }
+  const set = (el, txt) => { if (!el || el.textContent === txt) return; el.textContent = txt; el.classList.remove('flip'); void el.getBBox?.(); el.classList.add('flip'); };
+  const T = document.getElementById('lvT'), B = document.getElementById('lvB'), M = document.getElementById('lvM'), U = document.getElementById('lvU'), S = document.getElementById('lvS'), Y = document.getElementById('lvSync');
+  const pts = [128, 118, 122, 104, 110];
+  let t = 31.4, bat = 86, rpm = 1240, tick = 0;
+  const fmt = (n) => n.toLocaleString('en-IN');
+  const live = () => {
+    tick++;
+    t = Math.round((t + (Math.random() - .5) * .6) * 10) / 10; t = Math.min(33.5, Math.max(29.5, t));
+    rpm = Math.round((rpm + (Math.random() - .5) * 60) / 10) * 10; rpm = Math.min(1320, Math.max(1160, rpm));
+    if (tick % 4 === 0 && bat > 72) bat--;
+    set(T, `${t.toFixed(1)} °C`); set(M, `${fmt(rpm)} rpm`); set(B, `${bat}%`);
+    if (U) U.textContent = 'updated just now';
+    pts.shift(); pts.push(Math.round(128 - (t - 29.5) * 7));
+    if (S) S.setAttribute('d', pts.map((y, i) => `${i ? 'L' : 'M'}${112 + i * 12} ${y}`).join(' '));
+    document.querySelectorAll('.lv').forEach((b) => {
+      const base = parseFloat(b.dataset.base);
+      const v = (base + (Math.random() - .5) * 0.8).toFixed(1);
+      if (b.textContent !== `${v} °C`) { b.textContent = `${v} °C`; b.classList.remove('flip'); void b.offsetWidth; b.classList.add('flip'); }
+    });
+    if (Y) { Y.textContent = 'just now'; Y.classList.remove('flip'); void Y.offsetWidth; Y.classList.add('flip'); }
+  };
+  if (!still) setInterval(live, 2200);
+  const dwg = document.getElementById('dwg');
+  const mq = window.matchMedia('(max-width:600px)');
+  const fit = () => dwg.setAttribute('viewBox', mq.matches ? '470 20 640 450' : '0 0 1240 470');
+  fit();
+  mq.addEventListener('change', fit);
+  const yr = document.getElementById('yr');
+  yr.textContent = String(new Date().getFullYear());
+  const form = document.getElementById('f');
+  const msg = document.getElementById('formMsg');
+  for (const a of document.querySelectorAll('a[data-topic]')) {
+    a.addEventListener('click', () => {
+      const r = form.querySelector(`input[name=topic][value="${a.dataset.topic}"]`);
+      if (r) r.checked = true;
+    });
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const name = String(d.get('name') || '').trim();
+    const reach = String(d.get('reach') || '').trim();
+    const text = String(d.get('msg') || '').trim();
+    if (!name || !reach || !text) {
+      msg.textContent = 'Please fill in your name, how to reach you, and your idea.';
+      (!name ? form.fname : !reach ? form.fmail : form.fmsg).focus();
+      return;
+    }
+    const topic = String(d.get('topic') || 'Project');
+    const body = `Name: ${name}\nCompany or shop: ${String(d.get('org') || '').trim() || '-'}\nReach me at: ${reach}\nTopic: ${topic}\n\n${text}`;
+    const href = `mailto:contact@aurfenix.com?subject=${encodeURIComponent(topic + ' - ' + name)}&body=${encodeURIComponent(body)}`;
+    msg.textContent = 'Opening your email app. If nothing opens, write to contact@aurfenix.com.';
+    window.location.href = href;
+  });
+}
+</script>
+</body>
+</html>

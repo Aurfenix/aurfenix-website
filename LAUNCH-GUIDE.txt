@@ -1,0 +1,67 @@
+AURFENIX WEBSITE — HOW TO LAUNCH ON aurfenix.com (GitHub Pages + your Cloudflare DNS)
+==================================================================================
+
+Files in this folder (upload ALL of them, keep the names):
+  index.html  404.html  favicon.svg  CNAME  .nojekyll  robots.txt  sitemap.xml
+  (LAUNCH-GUIDE.txt does not need to be uploaded.)
+
+STEP 1 — Put the site on GitHub (about 5 minutes)
+  1. Sign in at https://github.com (create a free account if you have none).
+  2. Click "+" (top right) > New repository.
+     Name: aurfenix-website   |   Public   |   Create repository.
+  3. On the new repository page click "uploading an existing file".
+     Drag in every file from this folder. On Windows, ".nojekyll" is a hidden-looking
+     name but it is a normal file: make sure it is in the list.
+     Click "Commit changes".
+  4. Settings > Pages:
+     Source: "Deploy from a branch"   Branch: main   Folder: / (root)   Save.
+     After about a minute the page shows "Your site is live at https://<your-username>.github.io/aurfenix-website/".
+     Open it and check it looks right.
+
+STEP 2 — Prove to GitHub that you own aurfenix.com (stops anyone else using your domain)
+  1. GitHub: your profile picture > Settings > Pages > "Add a domain" > type aurfenix.com.
+  2. GitHub shows a TXT record: a name like _github-pages-challenge-<username> and a value.
+  3. Cloudflare dashboard > aurfenix.com > DNS > Records > Add record:
+     Type TXT, Name = the name GitHub gave, Content = the value GitHub gave. Save.
+  4. Back on GitHub click "Verify". (It can take a few minutes.)
+
+STEP 3 — Point aurfenix.com to GitHub (Cloudflare DNS)
+  Cloudflare > aurfenix.com > DNS > Records.
+  DO NOT TOUCH: the MX and TXT records for Email Routing (contact@aurfenix.com),
+               and anything for "cloud" (cloud.aurfenix.com runs your AURFENIX Cloud).
+  If there is already an A, AAAA or CNAME record with Name "aurfenix.com" (shown as "@")
+  or "www", delete those old ones first.
+  Add these records, each with Proxy status = DNS only (grey cloud):
+     Type A     Name @    Content 185.199.108.153
+     Type A     Name @    Content 185.199.109.153
+     Type A     Name @    Content 185.199.110.153
+     Type A     Name @    Content 185.199.111.153
+     Type AAAA  Name @    Content 2606:50c0:8000::153
+     Type AAAA  Name @    Content 2606:50c0:8001::153
+     Type AAAA  Name @    Content 2606:50c0:8002::153
+     Type AAAA  Name @    Content 2606:50c0:8003::153
+     Type CNAME Name www  Content <your-username>.github.io
+  (Use your real GitHub username in the last one.)
+
+STEP 4 — Connect the domain in the repository
+  1. Repository > Settings > Pages > Custom domain: aurfenix.com > Save.
+     (The CNAME file you uploaded already says aurfenix.com, so it may be filled in already.)
+  2. Wait until the DNS check shows a green tick (10 minutes to a few hours).
+  3. Tick "Enforce HTTPS" when it becomes clickable (GitHub issues the certificate itself;
+     this can take up to an hour after the green tick).
+  4. Open https://aurfenix.com and https://www.aurfenix.com — both should show the site.
+
+STEP 5 — After it is live (optional)
+  * Cloudflare orange cloud: you can switch the @ and www records to "Proxied" later for
+    Cloudflare caching. If you do, set Cloudflare > SSL/TLS > Overview to "Full". Keep
+    them DNS only until GitHub has issued the HTTPS certificate.
+  * Google: add the site in Google Search Console (https://search.google.com/search-console)
+    and submit https://aurfenix.com/sitemap.xml.
+  * To update the site later: open the repository, click index.html > pencil (Edit),
+    change text, "Commit changes". The site updates in about a minute.
+
+CHECK BEFORE YOU ANNOUNCE IT
+  * Send yourself a test message from the contact form: it opens your email app addressed
+    to contact@aurfenix.com.
+  * Hardware section: when you have photos or videos of real projects (rover, boards),
+    send them and they can be added as a projects gallery.
